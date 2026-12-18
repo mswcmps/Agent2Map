@@ -1,0 +1,87 @@
+[
+  {
+    "id": "landscape",
+    "name": "全景知识地图",
+    "viewType": "landscape",
+    "kicker": "01",
+    "description": "从中心向外看见 Agent 领域的六大版块，以及它们之间的依赖、影响和演进。",
+    "filter": {
+      "rootId": "agent",
+      "maxDepth": 2,
+      "relations": ["related", "depends-on", "evolves-to", "influences", "replaces", "fuses"]
+    },
+    "layout": {
+      "type": "radial-sector"
+    },
+    "style": {
+      "nodeShape": "circle",
+      "canvas": "map"
+    },
+    "interaction": {
+      "zoom": true,
+      "pan": true,
+      "dragNode": true,
+      "collapse": true,
+      "focus": true,
+      "export": true
+    }
+  },
+  {
+    "id": "architecture",
+    "name": "分层知识架构",
+    "viewType": "architecture",
+    "kicker": "02",
+    "description": "顺着父子关系往下读。关联不画进树里，写在节点卡片上，避免层次被连线淹没。",
+    "filter": {
+      "rootId": "agent",
+      "maxDepth": 2,
+      "relations": []
+    },
+    "layout": {
+      "type": "compact-box",
+      "variants": [
+        { "id": "compact-box", "label": "树状" },
+        { "id": "mindmap", "label": "脑图" },
+        { "id": "dendrogram", "label": "径向" }
+      ]
+    },
+    "style": {
+      "nodeShape": "rect",
+      "canvas": "map"
+    },
+    "interaction": {
+      "zoom": true,
+      "pan": true,
+      "dragNode": false,
+      "collapse": true,
+      "focus": true,
+      "export": true
+    }
+  },
+  {
+    "id": "evolution",
+    "name": "技术演化图",
+    "viewType": "evolution",
+    "kicker": "03",
+    "description": "只保留有时间的技术和框架，看它们何时出现，以及谁影响了谁。",
+    "filter": {
+      "requireTime": true,
+      "relations": ["evolves-to", "influences"]
+    },
+    "layout": {
+      "type": "timeline"
+    },
+    "style": {
+      "nodeShape": "card",
+      "canvas": "map"
+    },
+    "interaction": {
+      "zoom": true,
+      "pan": true,
+      "dragNode": true,
+      "collapse": false,
+      "focus": true,
+      "export": true
+    }
+  }
+]

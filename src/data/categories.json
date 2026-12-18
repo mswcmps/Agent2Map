@@ -1,0 +1,58 @@
+[
+  {
+    "id": "root",
+    "name": "总览",
+    "order": 0,
+    "accent": "#f3efe4",
+    "ink": "#2a2622",
+    "summary": "整张 Agent 知识地图的起点。"
+  },
+  {
+    "id": "fundamentals",
+    "name": "基础原理",
+    "order": 1,
+    "accent": "#8fd0b0",
+    "ink": "#17382c",
+    "summary": "模型、提示、上下文和表示，是 Agent 的认知底座。"
+  },
+  {
+    "id": "architecture",
+    "name": "Agent 架构",
+    "order": 2,
+    "accent": "#9ebcf2",
+    "ink": "#1a2d4e",
+    "summary": "循环、规划、执行与反思，以及模型外面的运行壳和多个 Agent 的分工。"
+  },
+  {
+    "id": "mechanisms",
+    "name": "核心机制",
+    "order": 3,
+    "accent": "#f0a56a",
+    "ink": "#4a2916",
+    "summary": "工具、技能、记忆、检索和协议，决定 Agent 实际能做什么。"
+  },
+  {
+    "id": "frameworks",
+    "name": "开发框架",
+    "order": 4,
+    "accent": "#cbb6f2",
+    "ink": "#2c2348",
+    "summary": "把架构和机制落成可运行系统的工程框架。"
+  },
+  {
+    "id": "engineering",
+    "name": "工程实践",
+    "order": 5,
+    "accent": "#e4c56d",
+    "ink": "#3d3214",
+    "summary": "评估、观测、部署、安全与性能，决定能否真正上线。"
+  },
+  {
+    "id": "applications",
+    "name": "应用场景",
+    "order": 6,
+    "accent": "#f0a8b8",
+    "ink": "#4a2230",
+    "summary": "企业助手、流程自动化和垂直领域里的具体用法。"
+  }
+]

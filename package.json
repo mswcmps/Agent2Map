@@ -1,0 +1,36 @@
+{
+  "name": "agent2map",
+  "version": "0.1.0",
+  "private": false,
+  "description": "把 Agent 开发的知识织成结构",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/validate-knowledge.mjs && astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-knowledge.mjs",
+    "check": "astro check",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@antv/g6": "^5.1.1",
+    "@astrojs/react": "^7.1.10",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/noto-sans-sc": "^5.3.2",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "astro": "^7.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.173.1"
+  }
+}

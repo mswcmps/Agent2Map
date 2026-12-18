@@ -1,0 +1,380 @@
+[
+  {
+    "id": "e-transformer-llm",
+    "source": "transformer",
+    "target": "llm",
+    "relationType": "evolves-to",
+    "description": "Transformer 成为当代大语言模型的主干结构。"
+  },
+  {
+    "id": "e-llm-icl",
+    "source": "llm",
+    "target": "in-context-learning",
+    "relationType": "evolves-to",
+    "description": "模型具备一定规模之后，上下文里的示例开始承担一部分任务说明。"
+  },
+  {
+    "id": "e-icl-chatgpt",
+    "source": "in-context-learning",
+    "target": "chatgpt",
+    "relationType": "influences",
+    "description": "指令跟随和少样本能力，被对话产品放大成大众接口。"
+  },
+  {
+    "id": "e-chatgpt-langchain",
+    "source": "chatgpt",
+    "target": "langchain",
+    "relationType": "influences",
+    "description": "对话式模型普及后，应用侧开始把模型调用做成可组合的工程。"
+  },
+  {
+    "id": "e-langchain-langgraph",
+    "source": "langchain",
+    "target": "langgraph",
+    "relationType": "evolves-to",
+    "description": "链式调用难以表达循环、分支和可恢复状态，图编排成为下一步。"
+  },
+  {
+    "id": "e-fc-mcp",
+    "source": "function-calling",
+    "target": "mcp",
+    "relationType": "evolves-to",
+    "description": "厂商各自的函数调用之外，需要一个与模型无关的工具协议。"
+  },
+  {
+    "id": "e-mcp-tools",
+    "source": "mcp",
+    "target": "tool-calling",
+    "relationType": "fuses",
+    "description": "MCP 把工具、资源和提示词收成同一套接入方式，供工具调用层使用。"
+  },
+  {
+    "id": "e-rag-embedding",
+    "source": "rag",
+    "target": "embedding",
+    "relationType": "depends-on",
+    "description": "多数检索式生成靠向量表示寻找相关材料。"
+  },
+  {
+    "id": "e-loop-llm",
+    "source": "agent-loop",
+    "target": "llm",
+    "relationType": "depends-on",
+    "description": "循环里的判断和规划，目前主要由大语言模型承担。"
+  },
+  {
+    "id": "e-react-tools",
+    "source": "react-pattern",
+    "target": "tool-calling",
+    "relationType": "depends-on",
+    "description": "ReAct 把推理步骤和工具调用交错进行。"
+  },
+  {
+    "id": "e-react-loop",
+    "source": "react-pattern",
+    "target": "agent-loop",
+    "relationType": "related",
+    "description": "ReAct 是 Agent 循环的一种具体节奏：想一步，做一步，再看结果。"
+  },
+  {
+    "id": "e-memory-rag",
+    "source": "long-term-memory",
+    "target": "rag",
+    "relationType": "related",
+    "description": "两者都在处理上下文装不下的问题。记忆是 Agent 自己写下的，RAG 是从外部资料里取出的。"
+  },
+  {
+    "id": "e-langgraph-loop",
+    "source": "langgraph",
+    "target": "agent-loop",
+    "relationType": "depends-on",
+    "description": "LangGraph 用有状态的图来实现可暂停、可恢复的循环。"
+  },
+  {
+    "id": "e-autogen-multi",
+    "source": "autogen",
+    "target": "multi-agent",
+    "relationType": "influences",
+    "description": "AutoGen 让多 Agent 对话成为一种可运行的编排方式。"
+  },
+  {
+    "id": "e-crew-multi",
+    "source": "crewai",
+    "target": "multi-agent",
+    "relationType": "depends-on",
+    "description": "CrewAI 用角色和任务来组织多智能体协作。"
+  },
+  {
+    "id": "e-dify-workflow",
+    "source": "dify",
+    "target": "workflow-automation",
+    "relationType": "related",
+    "description": "Dify 把模型、知识和流程收成可以交付的应用。"
+  },
+  {
+    "id": "e-llama-rag",
+    "source": "llamaindex",
+    "target": "rag",
+    "relationType": "depends-on",
+    "description": "LlamaIndex 从数据连接和检索长出来，再接到 Agent。"
+  },
+  {
+    "id": "e-reasoning-reflection",
+    "source": "reasoning-model",
+    "target": "reflection",
+    "relationType": "influences",
+    "description": "推理模型把一部分试错和自我修正放进了模型内部。"
+  },
+  {
+    "id": "e-computer-tools",
+    "source": "computer-use",
+    "target": "tool-calling",
+    "relationType": "depends-on",
+    "description": "操作计算机，是在调用屏幕、键盘、浏览器这一类工具。"
+  },
+  {
+    "id": "e-coding-tools",
+    "source": "coding-agent",
+    "target": "tool-calling",
+    "relationType": "depends-on",
+    "description": "编程智能体要能读仓库、改文件、运行命令。"
+  },
+  {
+    "id": "e-context-loop",
+    "source": "context-engineering",
+    "target": "agent-loop",
+    "relationType": "influences",
+    "description": "每一轮循环都在重新决定上下文里放什么、不放什么。"
+  },
+  {
+    "id": "e-eval-obs",
+    "source": "evaluation",
+    "target": "observability",
+    "relationType": "related",
+    "description": "没有轨迹，就很难判断失败出在规划、工具还是最终回答。"
+  },
+  {
+    "id": "e-hitl-execution",
+    "source": "human-in-the-loop",
+    "target": "execution",
+    "relationType": "related",
+    "description": "高风险动作在真正执行前交回给人确认。"
+  },
+  {
+    "id": "e-checkpoint-memory",
+    "source": "checkpoint",
+    "target": "short-term-memory",
+    "relationType": "related",
+    "description": "检查点把循环中的工作状态存下来，短期记忆才可以跨中断恢复。"
+  },
+  {
+    "id": "e-grounded-retrieval",
+    "source": "grounded-generation",
+    "target": "retrieval",
+    "relationType": "depends-on",
+    "description": "有据生成要求回答能够回到刚刚检索到的材料。"
+  },
+  {
+    "id": "e-sandbox-security",
+    "source": "sandbox",
+    "target": "security",
+    "relationType": "related",
+    "description": "Agent 要执行代码或命令时，沙箱是权限边界的一种落地方式。"
+  },
+  {
+    "id": "e-planning-prompt",
+    "source": "planning",
+    "target": "prompt",
+    "relationType": "depends-on",
+    "description": "规划质量很大程度取决于任务、约束和当前状态有没有被写进提示。"
+  },
+  {
+    "id": "e-classical-loop",
+    "source": "classical-agent",
+    "target": "agent-loop",
+    "relationType": "evolves-to",
+    "description": "感知、决策、行动的旧框架还在，判断从规则和搜索换成了模型在循环里临场决定。"
+  },
+  {
+    "id": "e-workflow-loop",
+    "source": "workflow",
+    "target": "agent-loop",
+    "relationType": "related",
+    "description": "步骤已知时用固定流程；下一步要看结果再决定时，才需要循环。"
+  },
+  {
+    "id": "e-workflow-automation",
+    "source": "workflow",
+    "target": "workflow-automation",
+    "relationType": "related",
+    "description": "工作流自动化是把固定流程接到真实系统和人的确认上。"
+  },
+  {
+    "id": "e-harness-loop",
+    "source": "harness",
+    "target": "agent-loop",
+    "relationType": "depends-on",
+    "description": "运行壳如果没有循环，就只是一组接口，不能把多步任务做完。"
+  },
+  {
+    "id": "e-harness-tools",
+    "source": "harness",
+    "target": "tool-calling",
+    "relationType": "depends-on",
+    "description": "运行壳要规定模型能调用哪些工具，以及结果如何回到下一轮。"
+  },
+  {
+    "id": "e-harness-context",
+    "source": "harness",
+    "target": "context-engineering",
+    "relationType": "related",
+    "description": "每一轮放进模型的内容，是运行壳在裁，不是把历史原样塞进去。"
+  },
+  {
+    "id": "e-harness-sandbox",
+    "source": "harness",
+    "target": "sandbox",
+    "relationType": "related",
+    "description": "需要执行代码或命令时，运行壳把动作放进沙箱，而不是直接打到宿主环境。"
+  },
+  {
+    "id": "e-coding-harness",
+    "source": "coding-agent",
+    "target": "harness",
+    "relationType": "depends-on",
+    "description": "编程智能体能改仓库、跑测试，靠的是外面那层权限、工具和上下文管理。"
+  },
+  {
+    "id": "e-fault-eval",
+    "source": "fault-tolerance",
+    "target": "evaluation",
+    "relationType": "related",
+    "description": "重试和停机条件要放进评测，否则只看最终答案会漏掉中途已经走偏的轨迹。"
+  },
+  {
+    "id": "e-subagent-context",
+    "source": "sub-agent",
+    "target": "context-engineering",
+    "relationType": "depends-on",
+    "description": "子智能体有用，是因为它拿到的是裁过的上下文，而不是父对话的全文。"
+  },
+  {
+    "id": "e-subagent-handoff",
+    "source": "sub-agent",
+    "target": "handoff",
+    "relationType": "related",
+    "description": "子智能体做完把结果交回；任务交接则是把控制权交给另一个角色。"
+  },
+  {
+    "id": "e-evolve-skill",
+    "source": "self-evolution",
+    "target": "skill",
+    "relationType": "related",
+    "description": "自我改进常见的落点，是改写一份技能说明，而不是改模型权重。"
+  },
+  {
+    "id": "e-evolve-eval",
+    "source": "self-evolution",
+    "target": "evaluation",
+    "relationType": "depends-on",
+    "description": "没有评测或人工门槛，自我改写会把偶然成功固化成规则。"
+  },
+  {
+    "id": "e-hallucination-grounded",
+    "source": "hallucination",
+    "target": "grounded-generation",
+    "relationType": "related",
+    "description": "有据生成是拦住幻觉的一种办法：回答要能回到刚检索到的材料。"
+  },
+  {
+    "id": "e-compact-window",
+    "source": "context-compaction",
+    "target": "context-window",
+    "relationType": "depends-on",
+    "description": "压缩是因为窗口有限，不是因为更短的摘要一定更准确。"
+  },
+  {
+    "id": "e-skill-tools",
+    "source": "skill",
+    "target": "tool-calling",
+    "relationType": "related",
+    "description": "技能说明告诉模型何时用哪些工具；真正的调用仍走工具层。"
+  },
+  {
+    "id": "e-skill-mcp",
+    "source": "skill",
+    "target": "mcp",
+    "relationType": "related",
+    "description": "技能多半是任务说明和本地步骤；MCP 是把外部工具接到 Agent 的协议。两者解决的不是同一层问题。"
+  },
+  {
+    "id": "e-a2a-mcp",
+    "source": "a2a",
+    "target": "mcp",
+    "relationType": "related",
+    "description": "MCP 连接工具和资源，A2A 连接另一个 Agent。一个系统里常常两套都要。"
+  },
+  {
+    "id": "e-a2a-multi",
+    "source": "a2a",
+    "target": "multi-agent",
+    "relationType": "depends-on",
+    "description": "没有多个 Agent 需要互相委托时，Agent 之间的协议就没有用武之地。"
+  },
+  {
+    "id": "e-lowcode-dify",
+    "source": "low-code-platform",
+    "target": "dify",
+    "relationType": "related",
+    "description": "Dify 是用配置把模型、知识和流程交付出去的一种低代码做法。"
+  },
+  {
+    "id": "e-agentscope-multi",
+    "source": "agentscope",
+    "target": "multi-agent",
+    "relationType": "depends-on",
+    "description": "AgentScope 把多个角色的消息往来写成可观察、可调试的程序。"
+  },
+  {
+    "id": "e-sdk-loop",
+    "source": "openai-agents-sdk",
+    "target": "agent-loop",
+    "relationType": "depends-on",
+    "description": "这类开发包提供的是循环、工具和交接的实现，不是另一套智能。"
+  },
+  {
+    "id": "e-rl-eval",
+    "source": "agentic-rl",
+    "target": "evaluation",
+    "relationType": "depends-on",
+    "description": "奖励从任务是否做对来，评测集本身就是训练信号的一部分。"
+  },
+  {
+    "id": "e-rl-loop",
+    "source": "agentic-rl",
+    "target": "agent-loop",
+    "relationType": "influences",
+    "description": "训练目标从单轮回答，转到多步循环里的任务完成。"
+  },
+  {
+    "id": "e-pcache-window",
+    "source": "prompt-cache",
+    "target": "context-window",
+    "relationType": "depends-on",
+    "description": "能缓存的是稳定的长前缀；窗口里后半段仍随每一步变化。"
+  },
+  {
+    "id": "e-sim-multi",
+    "source": "agent-simulation",
+    "target": "multi-agent",
+    "relationType": "depends-on",
+    "description": "模拟看的是多个角色在共享状态里长期互动，不是一次分工就结束。"
+  },
+  {
+    "id": "e-research-rag",
+    "source": "research-agent",
+    "target": "rag",
+    "relationType": "depends-on",
+    "description": "研究类任务要多轮检索并保留出处，而不是只取一次最相似的片段。"
+  }
+]

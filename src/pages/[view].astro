@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import KnowledgeMap from '../components/graph/KnowledgeMap';
+import Base from '../layouts/Base.astro';
+import { getView, views } from '../lib/knowledge';
+
+export function getStaticPaths() {
+  return views.map((view) => ({
+    params: { view: view.id },
+    props: { viewId: view.id },
+  }));
+}
+
+interface Props {
+  viewId: string;
+}
+
+const { viewId } = Astro.props;
+const view = getView(viewId);
+if (!view) {
+  return Astro.redirect('/');
+}
+const focus = Astro.url.searchParams.get('focus') ?? undefined;
+const domain = Astro.url.searchParams.get('domain') ?? undefined;
+const articles = (await getCollection('articles')).map((article) => ({
+  slug: article.id,
+  title: article.data.title,
+  description: article.data.description,
+  nodeId: article.data.nodeId,
+}));
+---
+
+<Base title={view.name} description={view.description} map>
+  <KnowledgeMap client:only="react" viewId={view.id} focusId={focus} domainId={domain} articles={articles}>
+    <p slot="fallback" class="map-fallback">正在铺开地图…</p>
+  </KnowledgeMap>
+</Base>

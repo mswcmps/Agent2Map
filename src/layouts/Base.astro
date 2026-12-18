@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  map?: boolean;
+}
+
+const { title, description = '把 Agent 开发的知识织成结构。同一批节点，用全景、分层和演化来读。', map = false } = Astro.props;
+const fullTitle = title === 'Agent2Map' ? title : `${title} · Agent2Map`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.theme;
+          var dark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-page font-sans text-default antialiased">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    {!map && <Footer />}
+  </body>
+</html>

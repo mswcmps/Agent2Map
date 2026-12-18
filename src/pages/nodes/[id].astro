@@ -1,0 +1,119 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DocView from '../../components/graph/DocView';
+import {
+  getCategory,
+  getChildren,
+  getNode,
+  getNodeTypeLabel,
+  nodes,
+  relationPhrase,
+  semanticRelationsOf,
+} from '../../lib/knowledge';
+
+export function getStaticPaths() {
+  return nodes.map((node) => ({ params: { id: node.id } }));
+}
+
+const { id } = Astro.params;
+const node = id ? getNode(id) : undefined;
+if (!node) {
+  return Astro.redirect('/');
+}
+const category = getCategory(node.category);
+const parent = node.parentId ? getNode(node.parentId) : undefined;
+const children = getChildren(node.id);
+const relations = semanticRelationsOf(node.id);
+const articles = (await getCollection('articles')).filter((article) => node.articles.includes(article.id));
+---
+
+<Base title={node.name} description={node.description}>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16">
+    <p class="text-sm font-bold uppercase tracking-wide text-primary">
+      {category?.name} · {getNodeTypeLabel(node.type)}
+      {node.time ? ` · ${node.time.label}` : ''}
+    </p>
+    <h1 class="mb-3 font-heading text-4xl font-bold tracking-tight text-heading">{node.name}</h1>
+    <p class="text-lg text-muted">{node.description}</p>
+    <div class="node-doc node-doc--page">
+      <DocView body={node.body} />
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="btn-primary px-5 py-2.5 text-sm" href={`/landscape?focus=${node.id}`}>全景</a>
+      <a class="btn px-5 py-2.5 text-sm" href={`/architecture?focus=${node.id}`}>分层</a>
+      {node.time && <a class="btn px-5 py-2.5 text-sm" href={`/evolution?focus=${node.id}`}>演化</a>}
+    </div>
+    {
+      parent && (
+        <section class="mt-8 [&_a]:text-primary [&_a]:hover:underline">
+          <h2 class="mb-2 text-xl font-bold">上级</h2>
+          <p>
+            <a href={`/nodes/${parent.id}`}>{parent.name}</a>
+          </p>
+        </section>
+      )
+    }
+    {
+      children.length > 0 && (
+        <section class="mt-8 [&_a]:text-primary [&_a]:hover:underline">
+          <h2 class="mb-2 text-xl font-bold">下级</h2>
+          <ul>
+            {children.map((child) => (
+              <li>
+                <a href={`/nodes/${child.id}`}>{child.name}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      relations.length > 0 && (
+        <section class="mt-8 [&_a]:text-primary [&_a]:hover:underline">
+          <h2 class="mb-2 text-xl font-bold">关联</h2>
+          <ul>
+            {relations.map(({ edge, other, direction }) => (
+              <li>
+                <a href={`/nodes/${other.id}`}>
+                  {relationPhrase(edge.relationType, direction)} · {other.name}
+                </a>
+                {edge.description && <p>{edge.description}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      articles.length > 0 && (
+        <section class="mt-8 [&_a]:text-primary [&_a]:hover:underline">
+          <h2 class="mb-2 text-xl font-bold">文章</h2>
+          <ul>
+            {articles.map((article) => (
+              <li>
+                <a href={`/articles/${article.id}`}>{article.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      node.resources.length > 0 && (
+        <section class="mt-8 [&_a]:text-primary [&_a]:hover:underline">
+          <h2 class="mb-2 text-xl font-bold">资料</h2>
+          <ul>
+            {node.resources.map((resource) => (
+              <li>
+                <a href={resource.url} target="_blank" rel="noreferrer">
+                  {resource.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</Base>

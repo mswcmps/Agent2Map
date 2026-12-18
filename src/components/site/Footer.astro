@@ -1,0 +1,51 @@
+---
+const columns = [
+  {
+    title: '地图',
+    links: [
+      { href: '/landscape', text: '全景' },
+      { href: '/architecture', text: '分层' },
+      { href: '/evolution', text: '演化' },
+    ],
+  },
+  {
+    title: '内容',
+    links: [
+      { href: '/articles', text: '文章' },
+      { href: '/api/knowledge.json', text: '知识 JSON' },
+    ],
+  },
+];
+---
+
+<footer class="relative border-t border-[var(--aw-color-border)] not-prose">
+  <div class="pointer-events-none absolute inset-0 bg-[color-mix(in_srgb,var(--aw-color-bg-page)_80%,transparent)]" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="grid grid-cols-12 gap-4 gap-y-8 py-8 sm:gap-8 md:py-12">
+      <div class="col-span-12 lg:col-span-4">
+        <a class="mb-2 inline-block text-xl font-bold" href="/">Agent2Map</a>
+        <p class="text-sm text-muted">把 Agent 开发织成结构。MIT License。</p>
+      </div>
+      {
+        columns.map((column) => (
+          <div class="col-span-6 md:col-span-3 lg:col-span-2">
+            <div class="mb-2 font-medium dark:text-gray-300">{column.title}</div>
+            <ul class="text-sm">
+              {column.links.map((link) => (
+                <li class="mb-2">
+                  <a
+                    class="text-muted transition duration-150 ease-in-out hover:text-gray-700 hover:underline dark:text-gray-400"
+                    href={link.href}
+                  >
+                    {link.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <div class="py-6 text-sm text-muted md:py-8">© {new Date().getFullYear()} Agent2Map contributors</div>
+  </div>
+</footer>
