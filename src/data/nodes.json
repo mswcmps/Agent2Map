@@ -18,7 +18,7 @@
     "name": "基础原理",
     "type": "domain",
     "category": "fundamentals",
-    "description": "Agent 并不另起一套智能，它站在语言模型、提示、上下文和向量表示之上。先把这层看清楚，后面的架构才不会悬空。",
+    "description": "Agent 站在大语言模型、提示词、上下文和向量表示之上。先把这层看清楚，后面的架构才不会悬空。",
     "tags": ["原理", "基础"],
     "parentId": "agent",
     "articles": [],

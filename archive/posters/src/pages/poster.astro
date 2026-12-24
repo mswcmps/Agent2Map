@@ -1,0 +1,173 @@
+---
+import PosterExportBar from '../components/PosterExportBar.astro';
+import { buildLandscapePoster } from '../lib/poster/landscape';
+
+const poster = buildLandscapePoster();
+const serif = "'Songti SC', 'STSong', 'Noto Serif SC', serif";
+const sans = "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif";
+const hubs = new Map(poster.hubs.map((hub) => [hub.id, hub]));
+
+function spoke(from: { x: number; y: number }, to: { x: number; y: number }, bend: number): string {
+  const mx = (from.x + to.x) / 2;
+  const my = (from.y + to.y) / 2;
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const qx = mx + (-dy / len) * bend;
+  const qy = my + (dx / len) * bend;
+  return `M ${from.x} ${from.y} Q ${qx} ${qy} ${to.x} ${to.y}`;
+}
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>全景海报 · Agent2Map</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0e0d0b;
+      }
+      .stage {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px 12px 28px;
+      }
+      .poster {
+        width: min(100%, 1080px);
+        height: auto;
+        display: block;
+      }
+      body.plain .stage {
+        min-height: 0;
+        padding: 0;
+      }
+      body.plain .poster {
+        width: 1080px;
+      }
+      astro-dev-toolbar {
+        display: none !important;
+      }
+      body.plain .export-bar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <script is:inline>
+      if (new URLSearchParams(location.search).has('plain')) document.body.classList.add('plain');
+    </script>
+    <PosterExportBar />
+    <div class="stage">
+      <svg
+        class="poster"
+        viewBox={`0 0 ${poster.width} ${poster.height}`}
+        data-export="01-全景"
+        data-width={poster.width}
+        data-height={poster.height}
+        role="img"
+        aria-label="Agent 知识地图全景海报"
+      >
+        <defs>
+          <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+            <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.48  0 0 0 0 0.36  0 0 0 0.07 0"></feColorMatrix>
+          </filter>
+          <radialGradient id="vignette" cx="50%" cy="58%" r="72%">
+            <stop offset="0%" stop-color="#1c1915"></stop>
+            <stop offset="100%" stop-color="#12110f"></stop>
+          </radialGradient>
+        </defs>
+
+        <rect width={poster.width} height={poster.height} fill="url(#vignette)"></rect>
+        <rect width={poster.width} height={poster.height} filter="url(#grain)"></rect>
+
+        <text x="56" y="58" fill="#cbb892" font-family={serif} font-size="16">知识图谱</text>
+        <text x="1024" y="58" fill="#cbb892" font-family={sans} font-size="14" text-anchor="end">@植光记</text>
+
+        <text x="56" y="138" fill="#e4c98a" font-family={serif} font-size="78">Agent 开发</text>
+        <text x="56" y="184" fill="#d9c7a2" font-family={serif} font-size="24">把原理、架构、机制、框架、工程和场景编织成网</text>
+        <text x="56" y="220" fill="#b7a48a" font-family={serif} font-size="24">一张图看清这套知识的结构</text>
+        <line x1="56" y1="246" x2="1024" y2="246" stroke="#6e5c3e" stroke-width="1"></line>
+
+        {
+          poster.hubs.map((hub, index) => (
+            <path
+              d={spoke(
+                {
+                  x: poster.center.x + Math.cos(Math.atan2(hub.y - poster.center.y, hub.x - poster.center.x)) * 72,
+                  y: poster.center.y + Math.sin(Math.atan2(hub.y - poster.center.y, hub.x - poster.center.x)) * 72,
+                },
+                hub,
+                index % 2 === 0 ? 28 : -28,
+              )}
+              fill="none"
+              stroke="#8d7648"
+              stroke-width="1.15"
+            ></path>
+          ))
+        }
+        {
+          poster.leaves.map((leaf) => {
+            const hub = hubs.get(leaf.hubId);
+            if (!hub) return null;
+            return <path d={spoke(hub, leaf, 16)} fill="none" stroke="#6f6248" stroke-width="0.9"></path>;
+          })
+        }
+
+        <circle cx={poster.center.x} cy={poster.center.y} r="68" fill="#171512" stroke="#d4bc86" stroke-width="1.6"></circle>
+        <circle cx={poster.center.x} cy={poster.center.y} r="56" fill="none" stroke="#8d7648" stroke-width="1.1"></circle>
+        <text x={poster.center.x} y={poster.center.y + 8} fill="#e4c98a" font-family={serif} font-size="26" text-anchor="middle">Agent</text>
+
+        {
+          poster.hubs.map((hub) => (
+            <g>
+              <circle cx={hub.x} cy={hub.y} r="3.2" fill="#d4bc86"></circle>
+              <text x={hub.x} y={hub.y - 12} fill="#e4c98a" font-family={serif} font-size="18" text-anchor="middle">
+                {hub.name}
+              </text>
+            </g>
+          ))
+        }
+
+        {
+          poster.leaves.map((leaf) => (
+            <g>
+              <circle cx={leaf.x} cy={leaf.y} r="2.1" fill="#cbb892"></circle>
+              <text
+                x={leaf.anchor === 'end' ? leaf.x - 8 : leaf.x + 8}
+                y={leaf.y - 4}
+                fill="#f0e2c4"
+                font-family={sans}
+                font-size="13"
+                text-anchor={leaf.anchor}
+              >
+                {leaf.name}
+              </text>
+              <text
+                x={leaf.anchor === 'end' ? leaf.x - 8 : leaf.x + 8}
+                y={leaf.y + 13}
+                fill="#8f867a"
+                font-family={sans}
+                font-size="10"
+                text-anchor={leaf.anchor}
+              >
+                {leaf.blurb}
+              </text>
+            </g>
+          ))
+        }
+
+        <line x1="56" y1="1518" x2="1024" y2="1518" stroke="#6e5c3e" stroke-width="1"></line>
+      </svg>
+    </div>
+    <script>
+      import { bindPosterExport } from '../lib/poster/export-client';
+      bindPosterExport();
+    </script>
+  </body>
+</html>

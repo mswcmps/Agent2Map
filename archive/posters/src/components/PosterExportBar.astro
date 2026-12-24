@@ -1,0 +1,53 @@
+---
+interface Props {
+  mode?: 'one' | 'all';
+}
+
+const { mode = 'one' } = Astro.props;
+---
+
+<div class="export-bar">
+  {
+    mode === 'all' ? (
+      <button type="button" data-export-all>导出全部 PNG</button>
+    ) : (
+      <button type="button" data-export-png>导出 PNG</button>
+    )
+  }
+  <span>无损 PNG · 2 倍尺寸</span>
+</div>
+
+<style>
+  .export-bar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 8px 8px;
+    border: 1px solid #6e5c3e;
+    background: rgba(14, 13, 11, 0.92);
+    color: #cbb892;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  }
+  button {
+    border: 1px solid #e4c98a;
+    background: transparent;
+    color: #e4c98a;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  span {
+    font-size: 12px;
+    color: #8f867a;
+  }
+</style>

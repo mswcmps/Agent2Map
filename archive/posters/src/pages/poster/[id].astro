@@ -1,0 +1,205 @@
+---
+import PosterExportBar from '../../components/PosterExportBar.astro';
+import { buildDomainPoster, domainIds } from '../../lib/poster/domain';
+
+export function getStaticPaths() {
+  return domainIds().map((id) => ({ params: { id } }));
+}
+
+const poster = buildDomainPoster(Astro.params.id ?? '');
+if (!poster) {
+  return Astro.redirect('/poster');
+}
+
+const dense = poster.points.length >= 8;
+const sparse = poster.points.length <= 3;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{poster.name} · 海报 · Agent2Map</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0e0d0b;
+      }
+      .stage {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px 12px 28px;
+      }
+      .poster {
+        width: 1080px;
+        height: 1440px;
+        box-sizing: border-box;
+        padding: 52px 64px 48px;
+        color: #f0e2c4;
+        background:
+          radial-gradient(circle at 50% 18%, #1c1915 0%, #12110f 62%, #0e0d0b 100%);
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        color: #cbb892;
+        font-family: 'Songti SC', 'STSong', serif;
+        font-size: 18px;
+      }
+      .top span:last-child {
+        font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+        font-size: 16px;
+      }
+      h1 {
+        margin: 28px 0 0;
+        color: #e4c98a;
+        font-family: 'Songti SC', 'STSong', serif;
+        font-size: 68px;
+        font-weight: 500;
+        line-height: 1.1;
+      }
+      .lead {
+        margin: 18px 0 0;
+        max-width: 920px;
+        color: #d9c7a2;
+        font-family: 'Songti SC', 'STSong', serif;
+        font-size: 24px;
+        line-height: 1.55;
+      }
+      .rule {
+        margin: 28px 0 8px;
+        border: 0;
+        border-top: 1px solid #6e5c3e;
+      }
+      ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      li {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 8px 18px;
+        padding: 16px 0 14px;
+        border-bottom: 1px solid rgba(110, 92, 62, 0.55);
+      }
+      li:last-child {
+        border-bottom: 0;
+      }
+      .index {
+        color: #e4c98a;
+        font-family: 'Songti SC', 'STSong', serif;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      h2 {
+        margin: 0;
+        color: #f0e2c4;
+        font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      p {
+        margin: 8px 0 0;
+        color: #b7a48a;
+        font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+        font-size: 22px;
+        line-height: 1.5;
+      }
+      .dense h1 {
+        font-size: 60px;
+      }
+      .dense .lead {
+        font-size: 22px;
+      }
+      .dense li {
+        padding: 10px 0 8px;
+      }
+      .dense h2 {
+        font-size: 24px;
+      }
+      .dense p {
+        margin-top: 4px;
+        font-size: 18px;
+        line-height: 1.45;
+      }
+      .dense .index {
+        font-size: 24px;
+      }
+      .sparse h2 {
+        font-size: 34px;
+      }
+      .sparse p {
+        font-size: 24px;
+      }
+      .sparse li {
+        padding: 28px 0 24px;
+      }
+      body.plain .stage {
+        min-height: 0;
+        padding: 0;
+      }
+      body.plain .poster {
+        width: 1080px;
+        height: 1440px;
+      }
+      astro-dev-toolbar {
+        display: none !important;
+      }
+      body.plain .export-bar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <script is:inline>
+      if (new URLSearchParams(location.search).has('plain')) document.body.classList.add('plain');
+    </script>
+    <PosterExportBar />
+    <div class="stage">
+      <article
+        class:list={['poster', dense ? 'dense' : undefined, sparse ? 'sparse' : undefined]}
+        data-export={`${poster.page.slice(0, 2)}-${poster.name.replaceAll(' ', '')}`}
+        data-width={poster.width}
+        data-height={poster.height}
+        aria-label={`${poster.name}讲解`}
+      >
+        <div class="top">
+          <span>知识图谱 · {poster.page}</span>
+          <span>@植光记</span>
+        </div>
+        <h1>{poster.name}</h1>
+        <p class="lead">{poster.lead}</p>
+        <hr class="rule" />
+        <ol>
+          {
+            poster.points.map((point) => (
+              <li>
+                <div class="index">{point.index}</div>
+                <div>
+                  <h2>{point.name}</h2>
+                  <p>{point.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </article>
+    </div>
+    <script>
+      import { bindPosterExport } from '../../lib/poster/export-client';
+      bindPosterExport();
+    </script>
+  </body>
+</html>

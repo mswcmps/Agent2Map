@@ -25,6 +25,7 @@ const columns = [
       <div class="col-span-12 lg:col-span-4">
         <a class="mb-2 inline-block text-xl font-bold" href="/">Agent2Map</a>
         <p class="text-sm text-muted">把 Agent 开发织成结构。MIT License。</p>
+        <p class="mt-2 text-sm text-muted">@植光记</p>
       </div>
       {
         columns.map((column) => (
@@ -46,6 +47,9 @@ const columns = [
         ))
       }
     </div>
-    <div class="py-6 text-sm text-muted md:py-8">© {new Date().getFullYear()} Agent2Map contributors</div>
+    <div class="flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted md:py-8">
+      <span>© {new Date().getFullYear()} Agent2Map contributors</span>
+      <span>@植光记</span>
+    </div>
   </div>
 </footer>

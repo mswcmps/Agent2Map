@@ -1,0 +1,89 @@
+---
+import PosterExportBar from '../components/PosterExportBar.astro';
+import { getNode } from '../lib/knowledge';
+import { domainIds } from '../lib/poster/domain';
+
+const domains = domainIds().map((id, index) => ({
+  id,
+  name: getNode(id)?.name ?? id,
+  file: `${String(index + 2).padStart(2, '0')}-${(getNode(id)?.name ?? id).replaceAll(' ', '')}.png`,
+}));
+const sheets = [
+  { url: '/poster?plain=1', name: '01-全景.png', width: 1080, height: 1560 },
+  ...domains.map((domain) => ({
+    url: `/poster/${domain.id}?plain=1`,
+    name: domain.file,
+    width: 1080,
+    height: 1440,
+  })),
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>海报系列 · Agent2Map</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0e0d0b;
+        color: #e4c98a;
+        font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 48px 24px 72px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-family: 'Songti SC', 'STSong', serif;
+        font-size: 36px;
+        font-weight: 500;
+      }
+      p {
+        margin: 0 0 28px;
+        color: #b7a48a;
+      }
+      a {
+        color: #e4c98a;
+        text-decoration: none;
+        font-size: 18px;
+      }
+      ul {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        margin: 0 0 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <PosterExportBar mode="all" />
+    <main>
+      <h1>海报系列</h1>
+      <p>全景主图一张，六个领域各讲一页。</p>
+      <a href="/poster">全景 · Agent 开发</a>
+      <ul>
+        {
+          domains.map((domain) => (
+            <li>
+              <a href={`/poster/${domain.id}`}>{domain.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+    <script type="application/json" id="poster-sheets" set:html={JSON.stringify(sheets)} />
+    <script>
+      import { bindSeriesExport } from '../lib/poster/export-client';
+      const sheets = JSON.parse(document.getElementById('poster-sheets')?.textContent ?? '[]');
+      bindSeriesExport(sheets);
+    </script>
+  </body>
+</html>
